@@ -30,13 +30,13 @@ services:
       AI_GRAPH: http://mu.semte.ch/graphs/public/pdf
       NOMINATIM_ENDPOINT: http://nominatim:8080/
       CONFIG_PATH: /config/config.json
-      COMPOSE_FILE: /tmp/docker-compose.yaml
-      COMPOSE_SERVICE: codelist-labeling
+      # config parts tracked for the agent: env vars in one ENVIRONMENT part, plus the config file
+      CONFIG_PATHS: config.json
+      CONFIG_ENV_VARS: TARGET_GRAPH,JOB_GRAPH,DATA_CONTAINER_GRAPH,HARVEST_COLLECTIONS_GRAPH,REMOTE_OBJECT_GRAPH,FILES_GRAPH,OPARL_TEMP_GRAPH,OSLO_TEMP_GRAPH,PUBLICATION_GRAPH,EXPRESSIONS_GRAPH,WORKS_GRAPH,MANIFESTATIONS_GRAPH,AI_GRAPH,NOMINATIM_ENDPOINT
     restart: no
     volumes:
       - ./:/app
       - ./config.json:/config/config.json:ro
-      - ./docker-compose.yml:/tmp/docker-compose.yaml
 networks:
   app-decide_default:
     external: true
